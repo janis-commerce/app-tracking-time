@@ -68,17 +68,6 @@ jobs:
 
     send-slack-message:
         needs: publish-npm
-        runs-on: ubuntu-latest
-        steps:
-            - name: Checkout code
-              uses: actions/checkout@v4
-
-            - name: Setup Node.js
-              uses: actions/setup-node@v4
-              with:
-                  node-version: '22'
-
-            - name: Send beta release notification
-              run: bash ./scripts/release-notes.sh
-              env:
-                  RELEASE_SLACK_WEBHOOK_URL: ${{ secrets.RELEASE_SLACK_WEBHOOK_URL }}
+        uses: janis-commerce/.github/.github/workflows/slack-notify-publish.yml@master
+        secrets:
+            SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
