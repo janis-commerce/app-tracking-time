@@ -9,7 +9,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Internal** The Slack notice for each published version (release and beta) now comes from the organization reusable workflow, so the repo no longer keeps its own notification scripts and webhook secret [ATR-3167](https://janiscommerce.atlassian.net/browse/ATR-3167)
 - **Internal** Bumped the dev dependency `shell-quote` (pulled by `react-native`) from `1.8.3` to `1.12.0` to patch CVE-2026-9277 (GHSA-w7jw-789q-3m8p), where `quote()` let a newline inside an operator token run a second shell command
+
+### Removed
+
+- **Internal** The workflow that regenerated and auto-committed the README on every tag was removed; the README is now maintained by hand [ATR-3167](https://janiscommerce.atlassian.net/browse/ATR-3167)
 
 ## [3.0.0] - 2026-11-20
 
