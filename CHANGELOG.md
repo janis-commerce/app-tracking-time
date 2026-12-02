@@ -7,15 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-### Changed
-
-- **Internal** Bumped the dev dependency `shell-quote` (pulled by `react-native`) from `1.8.3` to `1.12.0` to patch CVE-2026-9277 (GHSA-w7jw-789q-3m8p), where `quote()` let a newline inside an operator token run a second shell command
-
-## [3.1.0-beta.0] - 2026-11-25
+## [3.1.0] - 2026-12-02
 
 ### Added
 
 - Apps can now restore the whole history of a record in one call, `addEvents(id, events)`: it is saved in a single write, all of it or nothing, and normalized with the same rule as `getEventsById`, so a history with stacked `finish` events is saved with the first one, where adding it event by event fails at the second, and the database is opened once instead of once per event. The events can come in any order; if the record already has events, nothing is saved and the promise is rejected (https://janiscommerce.atlassian.net/browse/APPSRN-566)
+
+### Changed
+
+- **Internal** Bumped the dev dependency `shell-quote` (pulled by `react-native`) from `1.8.3` to `1.12.0` to patch CVE-2026-9277 (GHSA-w7jw-789q-3m8p), where `quote()` let a newline inside an operator token run a second shell command
 
 ### Fixed
 
