@@ -2,44 +2,18 @@ name: NPM Publish
 
 on:
   push:
-    tags:
-      - '*'
-      - '!*-beta*'
-      - '!*-alpha*'
-      - '!*-rc*'
+    tags: ['*']
 
 jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - run: npm i -f
-        env:
-          NPM_TOKEN: ${{ secrets.npm_token }}
-      - run: npm run test:coverage
-
-  publish-npm:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          registry-url: https://registry.npmjs.org/
-      - run: npm i -f
-        env:
-          NPM_TOKEN: ${{ secrets.npm_token }}
-      - run: npm publish --access public
-        env:
-          NODE_AUTH_TOKEN: ${{secrets.npm_token}}
-
-
-  send-slack-message:
-    needs: publish-npm
-    uses: janis-commerce/.github/.github/workflows/slack-notify-publish.yml@master
+  publish:
+    permissions:
+      contents: read
+      id-token: write
+    uses: janis-commerce/.github/.github/workflows/npm-publish.yml@master
+    with:
+      install-command: npm ci
+      cache: true
+      slack-username: App Tracking Time Helper
     secrets:
+      npm_token: ${{ secrets.npm_token }}
       SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
